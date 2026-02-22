@@ -49,5 +49,30 @@ namespace c_withMongoDb
             List<Customer> customers = customerOperation.GetAllCustomer();
             dataGridView1.DataSource = customers;
         }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            string customerId = txtCustomerId.Text;
+            customerOperation.DeleteCustomer(customerId);
+
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            string id = txtCustomerId.Text;
+            var updateCustomer = new Customer()
+            {
+
+
+                CustomerName = txtCustomerName.Text,
+                CustomerBalance = decimal.Parse(txtCustomerBalance.Text),
+                CustomerCity = txtCustomerCity.Text,
+                CustomerShoppingCount = int.Parse(txtCustomerShoppingCount.Text),
+                CustomerSurname = txtCustomerSurname.Text,
+                CustomerId = id
+            };
+            customerOperation.UpdateCostumer(updateCustomer);
+
+        }
     }
 }
