@@ -1,6 +1,7 @@
 ﻿using c_withMongoDb.Entities;
 using c_withMongoDb.Services;
 using MongoDB.Bson;
+using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +18,7 @@ namespace c_withMongoDb
             var connection = new MongoDbConnection(); //verıtabanına gıttık
             var customerCollection = connection.GetCustomersCollection();//tabloya gıttık
 
-            var document = new BsonDocument
+            var document = new BsonDocument //yenı verılerı gırıyoruz
             {
                 { "CustomerName", customer.CustomerName },
                 { "CustomerSurame", customer.CustomerSurname },
@@ -26,7 +27,51 @@ namespace c_withMongoDb
                 { "CustomerShoppingCount", customer.CustomerShoppingCount }
 
             };
-            customerCollection.InsertOne(document);
+            customerCollection.InsertOne(document); //ekle komutu.
         }
+
+        public List<Customer> GetAllCustomer()
+        {
+            var connection = new MongoDbConnection();
+            var customerCollection = connection.GetCustomersCollection(); //tabloya baglandık
+            var customers = customerCollection.Find(new BsonDocument()).ToList(); //mongodb'dekı verılerı customer'a aldık
+            List<Customer> customerList = new List<Customer>(); //boş customerlıst olusturduk
+            foreach (var c in customers)
+            {
+
+
+                customerList.Add(new Customer
+                {
+
+
+                    CustomerId = c["_id"].ToString(),
+                    CustomerBalance = decimal.Parse(c["CustomerBalance"].ToString()),
+                    CustomerCity = c["CustomerCity"].ToString(),
+                    CustomerName = c["CustomerName"].ToString(),
+                    CustomerShoppingCount = int.Parse(c["CustomerShoppingCount"].ToString()),
+                    CustomerSurname = c["CustomerSurame"].ToString()
+                });
+
+                //customer'dakı verılerı bos olan customerlıst'e yazdık.
+            }
+            return customerList;
+
+
+        }
+        public void DeleteCustomer (string id)
+        {
+
+            var connection = new MongoDbConnection();
+            var customerCollection = connection.GetCustomersCollection(); //tabloya erıstık
+            var filter = Builders<BsonDocument>.Filter.Eq("_id", ObjectId.Parse(id));
+            customerCollection.DeleteOne(filter);
+            
+        }
+
+ 
+
+
+
+
     }
 }

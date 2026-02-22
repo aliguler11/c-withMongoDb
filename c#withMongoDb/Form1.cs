@@ -38,5 +38,16 @@ namespace c_withMongoDb
             customerOperation.AddCustomer(customer);
 
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnList_Click(object sender, EventArgs e)
+        {
+            List<Customer> customers = customerOperation.GetAllCustomer();
+            dataGridView1.DataSource = customers;
+        }
     }
 }

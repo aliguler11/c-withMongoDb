@@ -13,12 +13,12 @@ namespace c_withMongoDb.Services
         private IMongoDatabase _database;
         public MongoDbConnection()
         {
-            var client = new MongoClient("mongodb://localhost:27017");
-            _database = client.GetDatabase("DbCustomer");
+            var client = new MongoClient("mongodb://localhost:27017"); //sunucuya baglanmaya calısıoz
+            _database = client.GetDatabase("DbCustomer"); //verıtabanına baglanıoz. _database DbCustomer'ı temsıl edıyor.
         }
         public IMongoCollection <BsonDocument> GetCustomersCollection()
         {
-            return _database.GetCollection< BsonDocument >("Customers");
+            return _database.GetCollection< BsonDocument >("Customers"); //customer koleksıyonunu getırdı.
         }
 
     }
